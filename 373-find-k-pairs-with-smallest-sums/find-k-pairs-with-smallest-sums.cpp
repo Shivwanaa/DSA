@@ -7,7 +7,7 @@ public:
         };
         priority_queue<pair<int,pair<int,int>>,vector<pair<int,pair<int,int>>>,decltype(comp)>q(comp);
         set<pair<int,int>>v;
-        v.insert({0,0});
+        // v.insert({0,0});
         q.push({nums1[0]+nums2[0],{0,0}});
         while(k-- && q.size()){
             auto fr=q.top();
