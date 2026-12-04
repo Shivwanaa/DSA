@@ -1,20 +1,21 @@
 class Solution {
 public:
     int minSubArrayLen(int target, vector<int>& nums) {
-        int i=0;
-        int ans=1e9;
-        int s=0;
-        for(int j=0;j<nums.size();j++){
-            s=s+nums[j];
+        int ml=1e9;
+        // unordered_map<int,int>m;
+        // m[0]=1;
+        int j=0,s=0;
+        for(int i=0;i<nums.size();i++){
+            s=s+nums[i];
             while(s>=target){
-                s=s-nums[i];
-                ans=min(ans,j-i+1);
-                i++;
+                s=s-nums[j];
+                ml=min(ml,i-j+1);
+                j++;
             }
         }
-        if(ans==1e9){
+        if(ml==1e9){
             return 0;
         }
-        return ans;
+        return ml;
     }
 };
