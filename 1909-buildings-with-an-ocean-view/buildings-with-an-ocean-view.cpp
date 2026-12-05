@@ -9,7 +9,8 @@ public:
             }
             mh=max(mh,heights[i]);
         }
-        sort(ans.begin(),ans.end());
+        reverse(ans.begin(),ans.end());
+        // sort(ans.begin(),ans.end());
         return ans;
     }
 };
